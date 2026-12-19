@@ -1,0 +1,2057 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Wedding Planner — Ahmad &amp; Maimunah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+          },
+          colors: {
+            sagebg: '#F3F7F4',
+            forest: {
+              50: '#ECF5F0',
+              100: '#DCECE3',
+              200: '#BDD9CA',
+              600: '#166534',
+              700: '#14532D',
+              800: '#0F4C3A',
+              900: '#0B3D2E',
+              950: '#102A22',
+            },
+            gold: {
+              50: '#FCF9F0',
+              100: '#F6EED9',
+              200: '#E6D5B8',
+              400: '#D4AF37',
+              500: '#C5A059',
+              600: '#B08D45',
+            },
+            muted: '#526860',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F3F7F4;
+      color: #102A22;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F3F7F4;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D4AF37;
+      border-radius: 9999px;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .card-elegant {
+      background: #FFFFFF;
+      border: 1px solid #E6D5B8;
+      box-shadow: 0 4px 20px -4px rgba(15, 76, 58, 0.07), 0 2px 6px -1px rgba(197, 160, 89, 0.08);
+    }
+    .card-soft {
+      background: #FFFFFF;
+      border: 1px solid #DCE6DF;
+      box-shadow: 0 4px 16px -4px rgba(15, 76, 58, 0.05);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .animate-spin-slow {
+      animation: spinSlow 6s linear infinite;
+    }
+    .cover-fade-out {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(1.03);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold-100 selection:text-forest-900">
+
+  <!-- Elemen Audio Latar (MP3 Pribadi) -->
+  <audio id="bgMusic" src="musik.mp3" loop preload="auto"></audio>
+
+  <!-- Layar Pembuka (Full-screen Cover Overlay) -->
+  <div id="cover-screen" class="fixed inset-0 z-[70] flex items-center justify-center p-5 bg-gradient-to-br from-[#0B3B2D] via-[#0F4C3A] to-[#14532D] transition-all duration-700 ease-out">
+    <div class="relative w-full max-w-md rounded-3xl border border-gold-400/60 bg-forest-950/35 backdrop-blur-md p-8 sm:p-10 text-center shadow-2xl">
+      <!-- Ornamen Sudut Minimalis -->
+      <div class="absolute top-3 left-3 w-5 h-5 border-t-2 border-l-2 border-gold-400/70 rounded-tl-lg"></div>
+      <div class="absolute top-3 right-3 w-5 h-5 border-t-2 border-r-2 border-gold-400/70 rounded-tr-lg"></div>
+      <div class="absolute bottom-3 left-3 w-5 h-5 border-b-2 border-l-2 border-gold-400/70 rounded-bl-lg"></div>
+      <div class="absolute bottom-3 right-3 w-5 h-5 border-b-2 border-r-2 border-gold-400/70 rounded-br-lg"></div>
+
+      <div class="w-14 h-14 mx-auto mb-5 rounded-2xl bg-forest-900/80 border border-gold-400/60 flex items-center justify-center text-gold-400 shadow-lg">
+        <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      </div>
+
+      <p class="text-[11px] font-bold tracking-[0.28em] text-gold-400 uppercase mb-2">Wedding Planner</p>
+      <h1 id="cover-couple-name" class="font-serif text-3xl sm:text-4xl font-bold text-white leading-tight mb-2">Ahmad &amp; Maimunah</h1>
+      <div class="flex items-center justify-center gap-2 text-gold-200/90 text-xs font-medium mb-8">
+        <span class="w-8 h-px bg-gold-400/50"></span>
+        <span>Menuju Hari Bahagia</span>
+        <span class="w-8 h-px bg-gold-400/50"></span>
+      </div>
+
+      <button onclick="enterApp(true)" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-gold-400 via-gold-500 to-gold-400 hover:brightness-105 active:scale-[0.98] text-forest-950 font-bold text-sm shadow-lg shadow-black/25 flex items-center justify-center gap-2.5 transition">
+        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        <span>Buka &amp; Putar Musik</span>
+      </button>
+
+      <button onclick="enterApp(false)" class="mt-4 inline-block text-xs font-medium text-forest-100/80 hover:text-gold-200 underline underline-offset-4 transition">
+        Masuk tanpa musik
+      </button>
+    </div>
+  </div>
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Sidebar Desktop -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 bg-white border-r border-gold-200/70 z-30">
+      <div class="flex items-center gap-3 px-6 py-6 border-b border-gold-100">
+        <div class="w-10 h-10 rounded-2xl bg-forest-800 border border-gold-400/60 flex items-center justify-center text-gold-400 shadow-sm">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        </div>
+        <div>
+          <h1 class="font-serif font-bold text-forest-950 text-base leading-tight">Wedding Planner</h1>
+          <p class="text-[11px] text-gold-600 font-semibold">Ahmad &amp; Maimunah</p>
+        </div>
+      </div>
+      <nav id="desktop-nav" class="flex-1 px-4 py-4 space-y-1 overflow-y-auto"></nav>
+      <div class="p-4 border-t border-gold-100">
+        <button onclick="navigate('akun')" class="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-gold-50 hover:bg-gold-100 text-forest-800 border border-gold-200 font-semibold text-xs transition">
+          <svg class="w-4 h-4 text-gold-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          Sinkronisasi 2 HP
+        </button>
+      </div>
+    </aside>
+
+    <!-- Mobile Drawer Overlay -->
+    <div id="drawer-overlay" onclick="toggleDrawer(false)" class="fixed inset-0 bg-forest-950/40 backdrop-blur-xs z-40 hidden lg:hidden"></div>
+
+    <!-- Mobile Drawer -->
+    <aside id="mobile-drawer" class="fixed inset-y-0 left-0 w-72 bg-white z-50 transform -translate-x-full transition-transform duration-300 ease-out flex flex-col lg:hidden shadow-2xl border-r border-gold-200">
+      <div class="flex items-center justify-between px-5 py-5 border-b border-gold-100">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-forest-800 border border-gold-400/50 flex items-center justify-center text-gold-400">
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </div>
+          <div>
+            <span class="font-serif font-bold text-forest-950 text-base block leading-tight">Wedding Planner</span>
+            <span class="text-[11px] text-gold-600 font-semibold">Edisi Offline 2 HP</span>
+          </div>
+        </div>
+        <button onclick="toggleDrawer(false)" class="p-2 rounded-xl text-muted hover:bg-forest-50 hover:text-forest-800" aria-label="Tutup Menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <nav id="mobile-nav" class="flex-1 px-4 py-4 space-y-1 overflow-y-auto"></nav>
+    </aside>
+
+    <!-- Konten Utama -->
+    <div class="flex-1 lg:pl-64 flex flex-col min-h-screen pb-20 lg:pb-8">
+
+      <!-- Header Atas -->
+      <header class="sticky top-0 z-20 bg-sagebg/90 backdrop-blur-md border-b border-gold-200/60 px-4 sm:px-6 lg:px-8 py-3.5">
+        <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <button onclick="toggleDrawer(true)" class="lg:hidden p-2 -ml-1 rounded-xl bg-white text-forest-800 shadow-xs border border-gold-200 active:scale-95 transition" aria-label="Buka Menu">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+            <div class="min-w-0">
+              <h2 id="header-greeting" class="font-serif text-base sm:text-xl font-bold text-forest-950 truncate">Halo, Ahmad &amp; Maimunah 👋</h2>
+              <p id="header-date" class="text-xs text-muted truncate">Semoga persiapan menuju hari bahagia berjalan lancar</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="navigate('akun')" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-gold-50 text-forest-800 border border-gold-200 shadow-xs text-xs font-semibold active:scale-95 transition">
+              <svg class="w-4 h-4 text-gold-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+              <span class="hidden sm:inline">Sinkron 2 HP</span>
+              <span class="sm:hidden">Sinkron</span>
+            </button>
+            <button onclick="navigate('akun')" id="header-avatar" class="w-9 h-9 rounded-full overflow-hidden border-2 border-gold-400 shadow-xs bg-forest-800 text-gold-200 flex items-center justify-center shrink-0 font-serif font-bold text-xs"></button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Area Render Halaman -->
+      <main id="app-content" class="flex-1 px-4 sm:px-6 lg:px-8 py-5 max-w-5xl w-full mx-auto animate-fade"></main>
+    </div>
+
+    <!-- Bottom Navigation Mobile -->
+    <nav class="lg:hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-gold-200/80 z-30 px-2 py-1.5 flex items-center justify-around shadow-[0_-4px_20px_rgba(15,76,58,0.06)]">
+      <button onclick="navigate('dashboard')" data-bnav="dashboard" class="bnav-btn flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[11px] font-semibold transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+        <span>Beranda</span>
+      </button>
+      <button onclick="navigate('peta')" data-bnav="peta" class="bnav-btn flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[11px] font-semibold transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+        <span>Peta</span>
+      </button>
+      <button onclick="navigate('budget')" data-bnav="budget" class="bnav-btn flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[11px] font-semibold transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <span>Budget</span>
+      </button>
+      <button onclick="navigate('mahar')" data-bnav="mahar" class="bnav-btn flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[11px] font-semibold transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <span>Mahar</span>
+      </button>
+      <button onclick="toggleDrawer(true)" class="flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[11px] font-semibold text-muted hover:text-forest-800 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <span>Menu</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Tombol Pemutar Musik Melayang (Floating Music Control) -->
+  <button id="floating-music-btn" onclick="toggleMusic()" title="Putar / Jeda Musik" aria-label="Putar atau Jeda Musik"
+    class="fixed bottom-24 right-4 lg:bottom-6 lg:right-6 z-30 w-12 h-12 rounded-full bg-forest-800 hover:bg-forest-900 text-gold-400 border-2 border-gold-400/80 shadow-xl flex items-center justify-center active:scale-95 transition">
+    <div id="floating-music-icon" class="flex items-center justify-center">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/></svg>
+    </div>
+  </button>
+
+  <!-- Modal Dinamis -->
+  <div id="modal-container" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-forest-950/50 backdrop-blur-xs">
+    <div id="modal-box" class="bg-white rounded-2xl w-full max-w-md max-h-[90vh] overflow-y-auto shadow-2xl border border-gold-200 animate-fade"></div>
+  </div>
+
+  <!-- Toast Notifikasi -->
+  <div id="toast" class="fixed top-5 right-5 z-[60] hidden items-center gap-2.5 px-4 py-3 rounded-2xl bg-forest-900 border border-gold-400/50 text-white text-sm font-medium shadow-xl max-w-xs">
+    <span id="toast-icon"></span>
+    <span id="toast-msg"></span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. DATA BAWAAN (BERSIH 0% — KEY BARU v2)
+    // =========================================================================
+    const STORAGE_KEY = 'wp_ahmad_maimunah_v2';
+
+    const BUDGET_CATEGORIES = [
+      'Administrasi KUA',
+      'Mahar',
+      'Busana & MUA',
+      'Katering & Konsumsi',
+      'Dekorasi & Venue',
+      'Dokumentasi',
+      'Undangan & Souvenir',
+      'Lain-lain'
+    ];
+
+    const DEFAULT_STATE = {
+      profile: {
+        coupleName: 'Ahmad & Maimunah',
+        akadDate: '',
+        resepsiDate: '',
+        akadLocation: '',
+        akadNote: '',
+        resepsiLocation: '',
+        resepsiNote: '',
+        photo: ''
+      },
+      // Budget bottom-up: daftar kebutuhan -> otomatis menjumlahkan Total Budget Dibutuhkan
+      budgetItems: [],
+      selectedStageId: 'rtrw',
+      stages: [
+        {
+          id: 'rtrw',
+          title: 'RT / RW',
+          subtitle: 'Surat Pengantar',
+          status: 'Belum',
+          resultNote: 'Surat Pengantar Nikah dari RT & RW',
+          tasks: [
+            { id: 't1', text: 'Fotocopy KTP & KK calon pengantin', done: false },
+            { id: 't2', text: 'Minta Surat Pengantar Nikah dari Ketua RT', done: false },
+            { id: 't3', text: 'Minta tanda tangan & stempel Ketua RW', done: false }
+          ]
+        },
+        {
+          id: 'kelurahan',
+          title: 'Kelurahan',
+          subtitle: 'N1, N2, N4, N5',
+          status: 'Belum',
+          resultNote: 'Berkas N1, N2, N4 (dan N5 jika diperlukan) dari Kelurahan',
+          tasks: [
+            { id: 't4', text: 'Bawa Surat Pengantar RT/RW ke Kelurahan', done: false },
+            { id: 't5', text: 'Urus Form N1 (Pengantar Nikah) & N2 (Permohonan)', done: false },
+            { id: 't6', text: 'Urus Form N4 (Persetujuan Mempelai)', done: false }
+          ]
+        },
+        {
+          id: 'puskesmas',
+          title: 'Puskesmas',
+          subtitle: 'Kesehatan & TT',
+          status: 'Belum',
+          resultNote: 'Surat Keterangan Sehat & Kartu Imunisasi TT',
+          tasks: [
+            { id: 't7', text: 'Pemeriksaan kesehatan umum (tensi, darah)', done: false },
+            { id: 't8', text: 'Suntik TT (Tetanus Toxoid) calon pengantin wanita', done: false },
+            { id: 't9', text: 'Ambil Surat Keterangan Sehat dari Puskesmas', done: false }
+          ]
+        },
+        {
+          id: 'kua',
+          title: 'KUA',
+          subtitle: 'Pendaftaran Nikah',
+          status: 'Belum',
+          resultNote: 'Jadwal Resmi KUA & Undangan Bimbingan Perkawinan',
+          tasks: [
+            { id: 'k1', text: 'Fotocopy KTP Saksi', done: false },
+            { id: 'k2', text: 'Fotocopy Akta Kelahiran', done: false },
+            { id: 'k3', text: 'Fotocopy Ijazah Terakhir (Opsional)', done: false },
+            { id: 'k4', text: 'Akta kematian orang tua jika ada yang sudah meninggal', done: false },
+            { id: 'k5', text: 'Surat pengantar RT/RW', done: false },
+            { id: 'k6', text: 'Surat N1, N4, N5 dari kelurahan', done: false },
+            { id: 'k7', text: 'Surat Sehat/Sertifikat dari puskesmas', done: false },
+            { id: 'k8', text: 'Foto latar biru 2x3 (4 lembar)', done: false },
+            { id: 'k9', text: 'Foto latar biru 4x6 (2 lembar)', done: false },
+            { id: 'k10', text: 'Fotocopy KTP kedua catin', done: false },
+            { id: 'k11', text: 'Fotocopy KK kedua catin', done: false },
+            { id: 'k12', text: 'Fotocopy KTP ayah & ibu kedua catin', done: false }
+          ]
+        },
+        {
+          id: 'akad',
+          title: 'Akad',
+          subtitle: 'Persiapan Akad',
+          status: 'Belum',
+          resultNote: 'Buku Nikah Resmi & Sah secara Agama dan Negara',
+          tasks: [
+            { id: 'a1', text: 'Konfirmasi Penghulu & Saksi Akad', done: false },
+            { id: 'a2', text: 'Siapkan Mahar & Cincin Nikah', done: false },
+            { id: 'a3', text: 'Fitting Busana Akad & MUA', done: false }
+          ]
+        },
+        {
+          id: 'resepsi',
+          title: 'Resepsi',
+          subtitle: 'Persiapan Venue',
+          status: 'Belum',
+          resultNote: 'Acara Resepsi berjalan lancar & berkesan',
+          tasks: [
+            { id: 'r1', text: 'Technical Meeting (TM) dengan WO & Vendor', done: false },
+            { id: 'r2', text: 'Pelunasan Catering, Dekorasi & Dokumentasi', done: false },
+            { id: 'r3', text: 'Siapkan Souvenir & Buku Tamu', done: false }
+          ]
+        }
+      ],
+      maharItems: [
+        { id: 'm1', name: 'Logam Mulia / Emas', price: 0, note: '', link: '', done: false },
+        { id: 'm2', name: 'Seperangkat Alat Sholat', price: 0, note: '', link: '', done: false },
+        { id: 'm3', name: 'Uang Tunai', price: 0, note: '', link: '', done: false },
+        { id: 'm4', name: 'Perhiasan', price: 0, note: '', link: '', done: false },
+        { id: 'm5', name: 'Kotak / Hiasan Mahar', price: 0, note: '', link: '', done: false }
+      ],
+      guests: [],
+      rundown: []
+    };
+
+    let state = loadState();
+    let currentTab = 'dashboard';
+    let budgetCatFilter = 'all';
+    let guestFilter = 'all';
+    let guestSearch = '';
+    let countdownInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const parsed = JSON.parse(raw);
+        return { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...parsed };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast('Penyimpanan penuh! Gunakan foto berukuran lebih kecil.', 'error');
+      }
+    }
+
+    // =========================================================================
+    // 2. UTILITAS FORMAT & UI
+    // =========================================================================
+    function formatRp(num) {
+      const n = Number(num) || 0;
+      return 'Rp ' + n.toLocaleString('id-ID');
+    }
+
+    function formatDateIndo(dateStr) {
+      if (!dateStr) return 'Belum diatur';
+      const d = new Date(dateStr);
+      if (isNaN(d.getTime())) return 'Belum diatur';
+      return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+    }
+
+    function formatDateFullIndo(dateObj = new Date()) {
+      return dateObj.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    }
+
+    function uid(prefix = 'id') {
+      return prefix + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function getInitials(name) {
+      const parts = String(name || 'A & M').split('&').map(s => s.trim()).filter(Boolean);
+      if (parts.length >= 2) return `${parts[0][0].toUpperCase()} & ${parts[1][0].toUpperCase()}`;
+      return 'A & M';
+    }
+
+    function getBudgetSummary() {
+      const totalNeeded = state.budgetItems.reduce((sum, i) => sum + (Number(i.amount) || 0), 0);
+      const totalPaid = state.budgetItems
+        .filter(i => i.status === 'Sudah Lunas')
+        .reduce((sum, i) => sum + (Number(i.amount) || 0), 0);
+      const remaining = Math.max(0, totalNeeded - totalPaid);
+      const paidPct = totalNeeded > 0 ? Math.min(100, Math.round((totalPaid / totalNeeded) * 100)) : 0;
+      const remPct = totalNeeded > 0 ? Math.max(0, 100 - paidPct) : 0;
+      return { totalNeeded, totalPaid, remaining, paidPct, remPct };
+    }
+
+    let toastTimer = null;
+    function showToast(msg, type = 'success') {
+      const el = document.getElementById('toast');
+      const icon = document.getElementById('toast-icon');
+      const text = document.getElementById('toast-msg');
+      icon.innerHTML = type === 'error'
+        ? '<svg class="w-4 h-4 text-rose-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>'
+        : '<svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>';
+      text.textContent = msg;
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }, 2800);
+    }
+
+    function openModal(html) {
+      const container = document.getElementById('modal-container');
+      document.getElementById('modal-box').innerHTML = html;
+      container.classList.remove('hidden');
+      container.classList.add('flex');
+    }
+
+    function closeModal() {
+      const container = document.getElementById('modal-container');
+      container.classList.add('hidden');
+      container.classList.remove('flex');
+    }
+
+    document.getElementById('modal-container').addEventListener('click', (e) => {
+      if (e.target.id === 'modal-container') closeModal();
+    });
+
+    function showConfirm(title, message, onConfirm, confirmText = 'Ya, Lanjutkan') {
+      openModal(`
+        <div class="p-6">
+          <h3 class="font-serif text-lg font-bold text-forest-950 mb-2">${escapeHtml(title)}</h3>
+          <p class="text-sm text-muted mb-6">${escapeHtml(message)}</p>
+          <div class="flex items-center justify-end gap-2.5">
+            <button onclick="closeModal()" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-muted bg-forest-50 hover:bg-forest-100 transition">Batal</button>
+            <button id="confirm-ok-btn" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-forest-800 hover:bg-forest-900 transition">${escapeHtml(confirmText)}</button>
+          </div>
+        </div>
+      `);
+      document.getElementById('confirm-ok-btn').onclick = () => {
+        closeModal();
+        onConfirm();
+      };
+    }
+
+    // =========================================================================
+    // 3. NAVIGASI & HEADER (TANPA HADIAH, SESERAHAN -> MAHAR)
+    // =========================================================================
+    const MENUS = [
+      { id: 'dashboard', label: 'Dashboard', icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>' },
+      { id: 'peta', label: 'Peta Persiapan', icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>' },
+      { id: 'alur', label: 'Alur Pernikahan', icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>' },
+      { id: 'budget', label: 'Rincian Budget', icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>' },
+      { id: 'mahar', label: 'Mahar', icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>' },
+      { id: 'tamu', label: 'Daftar Tamu', icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>' },
+      { id: 'akad', label: 'Akad & Resepsi', icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>' },
+      { id: 'akun', label: 'Akun & Sinkron 2 HP', icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>' }
+    ];
+
+    function renderNavs() {
+      const html = MENUS.map(m => {
+        const active = currentTab === m.id;
+        return `
+          <button onclick="navigate('${m.id}')" class="w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold transition ${
+            active
+              ? 'bg-forest-800 text-white shadow-md shadow-forest-900/15 border border-gold-400/40'
+              : 'text-muted hover:bg-forest-50 hover:text-forest-800'
+          }">
+            <svg class="w-5 h-5 shrink-0 ${active ? 'text-gold-400' : 'text-gold-500'}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">${m.icon}</svg>
+            <span class="truncate">${m.label}</span>
+          </button>
+        `;
+      }).join('');
+      document.getElementById('desktop-nav').innerHTML = html;
+      document.getElementById('mobile-nav').innerHTML = html;
+
+      document.querySelectorAll('.bnav-btn').forEach(btn => {
+        const isAct = btn.getAttribute('data-bnav') === currentTab;
+        btn.classList.toggle('text-forest-800', isAct);
+        btn.classList.toggle('bg-forest-50', isAct);
+        btn.classList.toggle('text-muted', !isAct);
+      });
+    }
+
+    function toggleDrawer(open) {
+      const drawer = document.getElementById('mobile-drawer');
+      const overlay = document.getElementById('drawer-overlay');
+      if (open) {
+        drawer.classList.remove('-translate-x-full');
+        overlay.classList.remove('hidden');
+      } else {
+        drawer.classList.add('-translate-x-full');
+        overlay.classList.add('hidden');
+      }
+    }
+
+    function updateHeader() {
+      document.getElementById('header-greeting').textContent = `Halo, ${state.profile.coupleName} 👋`;
+      document.getElementById('header-date').textContent = `Semoga hari bahagiamu berjalan lancar • ${formatDateFullIndo()}`;
+      const avatarEl = document.getElementById('header-avatar');
+      if (state.profile.photo) {
+        avatarEl.innerHTML = `<img src="${state.profile.photo}" alt="Foto" class="w-full h-full object-cover" />`;
+      } else {
+        avatarEl.textContent = getInitials(state.profile.coupleName).replace(/\s/g, '');
+      }
+    }
+
+    function navigate(tab) {
+      currentTab = tab;
+      toggleDrawer(false);
+      renderNavs();
+      renderCurrentView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderCurrentView() {
+      if (countdownInterval) {
+        clearInterval(countdownInterval);
+        countdownInterval = null;
+      }
+      updateHeader();
+      const container = document.getElementById('app-content');
+      container.classList.remove('animate-fade');
+      void container.offsetWidth;
+      container.classList.add('animate-fade');
+
+      switch (currentTab) {
+        case 'dashboard': renderDashboard(container); break;
+        case 'peta': renderPeta(container); break;
+        case 'alur': renderAlur(container); break;
+        case 'budget': renderBudget(container); break;
+        case 'mahar': renderMahar(container); break;
+        case 'tamu': renderTamu(container); break;
+        case 'akad': renderAkad(container); break;
+        case 'akun': renderAkun(container); break;
+        default: renderDashboard(container);
+      }
+    }
+
+    // =========================================================================
+    // 4. VIEW 1: DASHBOARD (TANPA KARTU HADIAH)
+    // =========================================================================
+    function renderDashboard(container) {
+      const { totalNeeded, totalPaid, remaining, paidPct, remPct } = getBudgetSummary();
+
+      const radius = 52;
+      const circumference = 2 * Math.PI * radius;
+      const paidDash = (paidPct / 100) * circumference;
+
+      // Progres Peta Persiapan
+      const allTasks = state.stages.flatMap(s => s.tasks);
+      const doneTasks = allTasks.filter(t => t.done).length;
+      const taskPct = allTasks.length ? Math.round((doneTasks / allTasks.length) * 100) : 0;
+
+      // Progres Mahar
+      const doneMahar = state.maharItems.filter(i => i.done).length;
+      const maharPct = state.maharItems.length ? Math.round((doneMahar / state.maharItems.length) * 100) : 0;
+
+      const initials = getInitials(state.profile.coupleName);
+      const photoHtml = state.profile.photo
+        ? `<img src="${state.profile.photo}" alt="Pasangan" class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-cover shadow-md border-2 border-gold-400 shrink-0" />`
+        : `<div class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-gradient-to-br from-forest-900 to-forest-700 flex flex-col items-center justify-center text-gold-200 shadow-md border-2 border-gold-400/70 shrink-0">
+             <span class="font-serif text-2xl font-bold tracking-wide text-gold-400">${escapeHtml(initials)}</span>
+             <span class="text-[10px] font-medium text-forest-100 mt-1">Upload Foto</span>
+           </div>`;
+
+      container.innerHTML = `
+        <div class="space-y-5">
+          <!-- Kartu Profil Pasangan -->
+          <div class="bg-gradient-to-r from-white via-gold-50/40 to-forest-50/60 rounded-2xl p-5 card-elegant flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div onclick="navigate('akun')" class="cursor-pointer">${photoHtml}</div>
+              <div>
+                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-forest-950">${escapeHtml(state.profile.coupleName)}</h3>
+                <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-gold-50 text-gold-600 text-xs font-semibold border border-gold-200 mt-1.5">
+                  ✦ Menuju hari bahagia
+                </span>
+                <div class="mt-2.5 space-y-0.5 text-xs text-muted font-medium">
+                  <p><span class="text-forest-800 font-semibold">Akad:</span> ${formatDateIndo(state.profile.akadDate)}</p>
+                  <p><span class="text-forest-800 font-semibold">Resepsi:</span> ${formatDateIndo(state.profile.resepsiDate)}</p>
+                </div>
+              </div>
+            </div>
+            <button onclick="navigate('akad')" class="self-end sm:self-center px-3.5 py-2 rounded-xl bg-white hover:bg-gold-50 text-forest-800 border border-gold-200 text-xs font-semibold transition">
+              Atur Tanggal
+            </button>
+          </div>
+
+          <!-- Kartu Hitung Mundur Hijau-Emas -->
+          <div class="rounded-2xl p-5 sm:p-6 bg-gradient-to-br from-forest-900 via-forest-800 to-forest-600 text-white shadow-lg border border-gold-400/50">
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <div>
+                <h3 class="font-serif text-lg sm:text-xl font-bold text-gold-100">Hitung Mundur</h3>
+                <p class="text-xs text-forest-100/90">Menuju hari akad ${escapeHtml(state.profile.coupleName)}</p>
+              </div>
+              ${!state.profile.akadDate
+                ? `<button onclick="navigate('akad')" class="px-3.5 py-2 rounded-xl bg-gold-500 hover:bg-gold-600 text-forest-950 text-xs font-bold shadow-sm transition">Atur Tanggal Akad</button>`
+                : `<button onclick="navigate('akad')" class="w-9 h-9 rounded-full bg-white/10 border border-gold-400/40 flex items-center justify-center text-gold-400 hover:bg-white/20 transition" title="Ubah Tanggal">
+                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                   </button>`}
+            </div>
+            <div class="grid grid-cols-4 gap-2.5 sm:gap-4 text-center">
+              <div class="bg-white/10 backdrop-blur-xs rounded-2xl py-3 sm:py-4 px-2 border border-gold-400/30">
+                <div id="cd-days" class="text-2xl sm:text-3xl font-extrabold text-gold-100 tracking-tight">00</div>
+                <div class="text-[10px] sm:text-xs font-semibold text-gold-200/90 mt-1 uppercase tracking-wider">Hari</div>
+              </div>
+              <div class="bg-white/10 backdrop-blur-xs rounded-2xl py-3 sm:py-4 px-2 border border-gold-400/30">
+                <div id="cd-hours" class="text-2xl sm:text-3xl font-extrabold text-gold-100 tracking-tight">00</div>
+                <div class="text-[10px] sm:text-xs font-semibold text-gold-200/90 mt-1 uppercase tracking-wider">Jam</div>
+              </div>
+              <div class="bg-white/10 backdrop-blur-xs rounded-2xl py-3 sm:py-4 px-2 border border-gold-400/30">
+                <div id="cd-mins" class="text-2xl sm:text-3xl font-extrabold text-gold-100 tracking-tight">00</div>
+                <div class="text-[10px] sm:text-xs font-semibold text-gold-200/90 mt-1 uppercase tracking-wider">Menit</div>
+              </div>
+              <div class="bg-white/10 backdrop-blur-xs rounded-2xl py-3 sm:py-4 px-2 border border-gold-400/30">
+                <div id="cd-secs" class="text-2xl sm:text-3xl font-extrabold text-gold-100 tracking-tight">00</div>
+                <div class="text-[10px] sm:text-xs font-semibold text-gold-200/90 mt-1 uppercase tracking-wider">Detik</div>
+              </div>
+            </div>
+            <div class="mt-4 flex items-center justify-between text-xs text-forest-100/90 font-medium">
+              <span>Target Akad: <b class="text-gold-200">${formatDateIndo(state.profile.akadDate)}</b></span>
+              ${!state.profile.akadDate ? `<span class="text-gold-300 text-[11px]">Atur tanggal agar hitung mundur berjalan</span>` : ''}
+            </div>
+          </div>
+
+          <!-- Kartu Ringkasan Budget Kebutuhan (Bottom-up) -->
+          <div class="rounded-2xl p-5 sm:p-6 card-elegant">
+            <div class="flex items-center justify-between mb-5">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-forest-50 text-forest-800 border border-gold-200 flex items-center justify-center">
+                  <svg class="w-5 h-5 text-gold-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"/><path stroke-linecap="round" stroke-linejoin="round" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"/></svg>
+                </div>
+                <div>
+                  <h3 class="font-bold text-forest-950 text-base">Ringkasan Budget Kebutuhan</h3>
+                  <p class="text-xs text-muted">Total dihitung otomatis dari daftar kebutuhan</p>
+                </div>
+              </div>
+              <button onclick="navigate('budget')" class="text-xs font-bold text-forest-800 hover:text-gold-600">Detail →</button>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center gap-6">
+              <div class="relative w-40 h-40 shrink-0 flex items-center justify-center">
+                <svg class="w-40 h-40 -rotate-90" viewBox="0 0 128 128">
+                  <circle cx="64" cy="64" r="${radius}" fill="none" stroke="${totalNeeded > 0 ? '#E6D5B8' : '#E5E7EB'}" stroke-width="14" />
+                  ${totalNeeded > 0 ? `<circle cx="64" cy="64" r="${radius}" fill="none" stroke="#14532D" stroke-width="14" stroke-dasharray="${paidDash} ${circumference}" stroke-linecap="round" />` : ''}
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-3">
+                  <span class="text-[10px] font-semibold text-forest-700">Lunas</span>
+                  <span class="text-xs font-extrabold text-forest-950 leading-tight">${paidPct}%</span>
+                  <span class="text-[9px] font-semibold text-muted mt-1">TOTAL DIBUTUHKAN</span>
+                  <span class="text-[11px] font-bold text-gold-600">${formatRp(totalNeeded)}</span>
+                </div>
+              </div>
+
+              <div class="flex-1 w-full space-y-2.5">
+                <div class="flex items-center justify-between p-3 rounded-2xl bg-forest-50/70 border border-forest-200/80">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-3 h-3 rounded-full bg-forest-700 shrink-0"></span>
+                    <span class="text-sm font-semibold text-forest-950">Sudah Terbayar / Lunas</span>
+                  </div>
+                  <div class="text-right">
+                    <span class="text-sm font-bold text-forest-950">${formatRp(totalPaid)}</span>
+                    <span class="text-xs font-bold text-forest-700 ml-1">(${paidPct}%)</span>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between p-3 rounded-2xl bg-gold-50/80 border border-gold-200/80">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-3 h-3 rounded-full bg-gold-500 shrink-0"></span>
+                    <span class="text-sm font-semibold text-forest-950">Sisa yang Dibutuhkan</span>
+                  </div>
+                  <div class="text-right">
+                    <span class="text-sm font-bold text-forest-950">${formatRp(remaining)}</span>
+                    <span class="text-xs font-bold text-gold-600 ml-1">(${remPct}%)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kartu Ringkasan Progres Persiapan (Peta KUA & Mahar) -->
+          <div class="rounded-2xl p-5 sm:p-6 card-elegant space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-forest-950 text-base">✅ Progres Persiapan</h3>
+              <button onclick="navigate('peta')" class="text-xs font-bold text-forest-800 hover:text-gold-600">Mulai Ceklis →</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div onclick="navigate('peta')" class="cursor-pointer p-4 rounded-2xl bg-forest-50/50 border border-forest-200/70 hover:border-forest-700 transition">
+                <div class="flex items-center justify-between text-xs mb-2">
+                  <span class="font-bold text-forest-900">Peta Persiapan (KUA)</span>
+                  <span class="font-bold text-forest-800">${taskPct}% (${doneTasks}/${allTasks.length})</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-white border border-forest-100 overflow-hidden">
+                  <div class="h-full bg-forest-700 rounded-full transition-all duration-500" style="width: ${taskPct}%"></div>
+                </div>
+              </div>
+              <div onclick="navigate('mahar')" class="cursor-pointer p-4 rounded-2xl bg-gold-50/60 border border-gold-200 hover:border-gold-500 transition">
+                <div class="flex items-center justify-between text-xs mb-2">
+                  <span class="font-bold text-forest-900">Persiapan Mahar</span>
+                  <span class="font-bold text-gold-600">${maharPct}% (${doneMahar}/${state.maharItems.length})</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-white border border-gold-200 overflow-hidden">
+                  <div class="h-full bg-gold-500 rounded-full transition-all duration-500" style="width: ${maharPct}%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Live Countdown
+      function updateCountdown() {
+        const dEl = document.getElementById('cd-days');
+        if (!dEl) return;
+        if (!state.profile.akadDate) {
+          dEl.textContent = '00';
+          document.getElementById('cd-hours').textContent = '00';
+          document.getElementById('cd-mins').textContent = '00';
+          document.getElementById('cd-secs').textContent = '00';
+          return;
+        }
+        const target = new Date(state.profile.akadDate).getTime();
+        let diff = Math.max(0, target - Date.now());
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        diff %= (1000 * 60 * 60 * 24);
+        const hours = Math.floor(diff / (1000 * 60 * 60));
+        diff %= (1000 * 60 * 60);
+        const mins = Math.floor(diff / (1000 * 60));
+        diff %= (1000 * 60);
+        const secs = Math.floor(diff / 1000);
+
+        dEl.textContent = String(days).padStart(2, '0');
+        document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+        document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+        document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+      }
+      updateCountdown();
+      if (state.profile.akadDate) {
+        countdownInterval = setInterval(updateCountdown, 1000);
+      }
+    }
+
+    // =========================================================================
+    // 5. VIEW 2: PETA PERSIAPAN (ADMINISTRASI KUA)
+    // =========================================================================
+    function recalcStageStatus(st) {
+      if (!st.tasks.length) return;
+      const doneCount = st.tasks.filter(t => t.done).length;
+      if (doneCount === 0) st.status = 'Belum';
+      else if (doneCount === st.tasks.length) st.status = 'Selesai';
+      else st.status = 'Proses';
+    }
+
+    function renderPeta(container) {
+      const selected = state.stages.find(s => s.id === state.selectedStageId) || state.stages[0];
+
+      const badgeClass = (status) => {
+        if (status === 'Selesai') return 'bg-forest-100 text-forest-800 border border-forest-200';
+        if (status === 'Proses') return 'bg-gold-100 text-gold-600 border border-gold-200';
+        return 'bg-slate-100 text-slate-500';
+      };
+
+      const stageCards = state.stages.map(st => {
+        const isSel = st.id === selected.id;
+        return `
+          <button onclick="selectStage('${st.id}')" class="shrink-0 w-32 sm:w-36 text-left p-3.5 rounded-2xl bg-white transition card-soft border-2 ${
+            isSel ? 'border-forest-800 ring-2 ring-gold-200' : 'border-transparent hover:border-gold-200'
+          }">
+            <div class="w-9 h-9 rounded-xl mb-2.5 flex items-center justify-center ${isSel ? 'bg-forest-800 text-gold-400' : 'bg-forest-50 text-forest-800'}">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            </div>
+            <div class="font-bold text-forest-950 text-sm truncate">${escapeHtml(st.title)}</div>
+            <div class="text-[11px] text-muted truncate mb-2.5">${escapeHtml(st.subtitle)}</div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold ${badgeClass(st.status)}">${st.status}</span>
+          </button>
+        `;
+      }).join('');
+
+      const taskList = selected.tasks.map(t => `
+        <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl border ${t.done ? 'bg-forest-50/60 border-forest-200' : 'bg-white border-gold-100'} hover:border-gold-400 transition">
+          <label class="flex items-center gap-3 cursor-pointer flex-1 min-w-0">
+            <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleStageTask('${selected.id}', '${t.id}')"
+              class="w-5 h-5 rounded-md accent-forest-800 cursor-pointer shrink-0" />
+            <span class="text-sm ${t.done ? 'line-through text-muted' : 'text-forest-950 font-medium'}">${escapeHtml(t.text)}</span>
+          </label>
+          <button onclick="deleteStageTask('${selected.id}', '${t.id}')" class="p-1.5 text-slate-300 hover:text-forest-800 rounded-lg transition" title="Hapus">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+          </button>
+        </div>
+      `).join('');
+
+      container.innerHTML = `
+        <div class="space-y-5">
+          <div>
+            <h2 class="font-serif text-2xl font-bold text-forest-950">Administrasi &amp; Peta Persiapan</h2>
+            <p class="text-xs sm:text-sm text-muted">Ceklis satu per satu dokumen yang sudah siap untuk setiap tahapan.</p>
+          </div>
+
+          <div class="flex gap-3 overflow-x-auto pb-2 no-scrollbar">${stageCards}</div>
+
+          <div class="rounded-2xl p-5 sm:p-6 card-elegant space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-gold-100 pb-4">
+              <div>
+                <h3 class="font-serif text-lg font-bold text-forest-950">${escapeHtml(selected.title)} — ${escapeHtml(selected.subtitle)}</h3>
+                <p class="text-xs text-muted">Kelengkapan dokumen &amp; tugas yang harus disiapkan.</p>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-bold ${badgeClass(selected.status)}">Status: ${selected.status}</span>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-muted">Daftar Dokumen / Tugas</span>
+                <button onclick="openAddStageTaskModal('${selected.id}')" class="text-xs font-bold text-forest-800 hover:bg-gold-50 px-3 py-1.5 rounded-lg border border-gold-200 transition">+ Tambah Dokumen</button>
+              </div>
+              <div class="space-y-2.5">
+                ${taskList || '<p class="text-sm text-muted text-center py-4">Belum ada item tugas.</p>'}
+              </div>
+            </div>
+
+            <div class="pt-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-muted block mb-2">Keterangan yang Didapatkan</span>
+              <div class="flex items-center gap-2.5 p-3.5 rounded-xl bg-forest-50 border border-forest-200 text-forest-900 text-sm font-medium">
+                <svg class="w-5 h-5 text-gold-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>${escapeHtml(selected.resultNote)}</span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2.5 pt-2">
+              <button onclick="setStageStatus('${selected.id}', 'Selesai')" class="flex-1 py-3 px-4 rounded-xl bg-forest-800 hover:bg-forest-900 text-gold-100 font-bold text-sm border border-gold-400/40 shadow-sm transition">
+                Tandai Selesai
+              </button>
+              <button onclick="setStageStatus('${selected.id}', 'Proses')" class="py-3 px-4 rounded-xl bg-gold-50 hover:bg-gold-100 text-gold-600 border border-gold-200 font-bold text-sm transition">
+                Proses
+              </button>
+              <button onclick="setStageStatus('${selected.id}', 'Belum')" class="py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm transition">
+                Belum
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectStage(id) {
+      state.selectedStageId = id;
+      saveState();
+      renderCurrentView();
+    }
+
+    function toggleStageTask(stageId, taskId) {
+      const st = state.stages.find(s => s.id === stageId);
+      const t = st?.tasks.find(x => x.id === taskId);
+      if (t) {
+        t.done = !t.done;
+        recalcStageStatus(st);
+        saveState();
+        renderCurrentView();
+      }
+    }
+
+    function deleteStageTask(stageId, taskId) {
+      const st = state.stages.find(s => s.id === stageId);
+      if (st) {
+        st.tasks = st.tasks.filter(x => x.id !== taskId);
+        recalcStageStatus(st);
+        saveState();
+        renderCurrentView();
+        showToast('Item dihapus');
+      }
+    }
+
+    function setStageStatus(stageId, status) {
+      const st = state.stages.find(s => s.id === stageId);
+      if (st) {
+        st.status = status;
+        saveState();
+        renderCurrentView();
+        showToast(`Status ${st.title} diubah menjadi ${status}`);
+      }
+    }
+
+    function openAddStageTaskModal(stageId) {
+      openModal(`
+        <form onsubmit="submitAddStageTask(event, '${stageId}')" class="p-6 space-y-4">
+          <h3 class="font-serif text-lg font-bold text-forest-950">Tambah Dokumen / Tugas</h3>
+          <div>
+            <label class="block text-xs font-bold text-muted mb-1.5">Nama Dokumen / Tugas</label>
+            <input id="new-stage-task" type="text" required placeholder="Contoh: Surat Numpang Nikah" class="w-full px-3.5 py-2.5 rounded-xl border border-gold-200 focus:outline-none focus:border-forest-800 text-sm" />
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-muted bg-forest-50">Batal</button>
+            <button type="submit" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-forest-800 hover:bg-forest-900">Simpan</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function submitAddStageTask(e, stageId) {
+      e.preventDefault();
+      const val = document.getElementById('new-stage-task').value.trim();
+      if (!val) return;
+      const st = state.stages.find(s => s.id === stageId);
+      if (st) {
+        st.tasks.push({ id: uid('tk'), text: val, done: false });
+        recalcStageStatus(st);
+        saveState();
+        closeModal();
+        renderCurrentView();
+        showToast('Dokumen ditambahkan');
+      }
+    }
+
+    // =========================================================================
+    // 6. VIEW 3: ALUR PERNIKAHAN
+    // =========================================================================
+    function renderAlur(container) {
+      container.innerHTML = `
+        <div class="space-y-6">
+          <div>
+            <h2 class="font-serif text-2xl font-bold text-forest-950">Alur Pernikahan 📖</h2>
+            <p class="text-xs sm:text-sm text-muted">Panduan proses pendaftaran nikah dari calon pengantin laki-laki &amp; perempuan.</p>
+          </div>
+
+          <!-- Tahap 1: Laki-laki -->
+          <div class="rounded-2xl p-5 sm:p-6 card-elegant space-y-4">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-full bg-forest-800 text-gold-400 font-extrabold text-sm flex items-center justify-center shrink-0">1</span>
+              <h3 class="font-serif font-bold text-forest-950 text-lg">Dari Calon Pengantin Laki-laki (Ahmad)</h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="p-4 rounded-2xl bg-forest-50/60 border border-forest-200/70 space-y-2">
+                <div class="flex items-center gap-2 font-bold text-sm text-forest-950">
+                  <span class="w-6 h-6 rounded-lg bg-forest-800 text-gold-400 text-xs flex items-center justify-center">1</span>
+                  RT/RW &amp; Kelurahan Domisili
+                </div>
+                <p class="text-xs text-muted">Minta Surat Pengantar Nikah (N1, N2, N4, N5).</p>
+                <ul class="text-xs text-forest-900 list-disc pl-4 space-y-1">
+                  <li>Fotocopy KTP &amp; KK</li>
+                  <li>Fotocopy Akta Kelahiran</li>
+                </ul>
+              </div>
+              <div class="p-4 rounded-2xl bg-forest-50/60 border border-forest-200/70 space-y-2">
+                <div class="flex items-center gap-2 font-bold text-sm text-forest-950">
+                  <span class="w-6 h-6 rounded-lg bg-forest-800 text-gold-400 text-xs flex items-center justify-center">2</span>
+                  KUA Asal Laki-laki
+                </div>
+                <p class="text-xs text-muted">Urus Surat Rekomendasi / Numpang Nikah (jika akad di domisili calon istri).</p>
+                <ul class="text-xs text-forest-900 list-disc pl-4 space-y-1">
+                  <li>Berkas dari Kelurahan</li>
+                  <li>Pasfoto 2x3 latar biru (4 lbr)</li>
+                  <li>Surat keterangan sehat Puskesmas</li>
+                </ul>
+              </div>
+              <div class="p-4 rounded-2xl bg-forest-50/60 border border-forest-200/70 space-y-2">
+                <div class="flex items-center gap-2 font-bold text-sm text-forest-950">
+                  <span class="w-6 h-6 rounded-lg bg-forest-800 text-gold-400 text-xs flex items-center justify-center">3</span>
+                  Serahkan ke Calon Istri
+                </div>
+                <p class="text-xs text-muted">Berikan Surat Rekomendasi / Numpang Nikah ke calon istri untuk digabungkan dan dibawa ke KUA domisili perempuan.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tahap 2: Perempuan -->
+          <div class="rounded-2xl p-5 sm:p-6 card-elegant space-y-4">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-full bg-gold-500 text-white font-extrabold text-sm flex items-center justify-center shrink-0">2</span>
+              <h3 class="font-serif font-bold text-forest-950 text-lg">Dari Calon Pengantin Perempuan (Maimunah)</h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="p-4 rounded-2xl bg-gold-50/60 border border-gold-200/80 space-y-2">
+                <div class="flex items-center gap-2 font-bold text-sm text-forest-950">
+                  <span class="w-6 h-6 rounded-lg bg-gold-500 text-white text-xs flex items-center justify-center">1</span>
+                  RT/RW &amp; Kelurahan Domisili
+                </div>
+                <p class="text-xs text-muted">Minta Surat Pengantar Nikah (N1, N2, N4, N5).</p>
+                <ul class="text-xs text-forest-900 list-disc pl-4 space-y-1">
+                  <li>Fotocopy KTP &amp; KK</li>
+                  <li>Fotocopy Akta Lahir</li>
+                </ul>
+              </div>
+              <div class="p-4 rounded-2xl bg-gold-50/60 border border-gold-200/80 space-y-2">
+                <div class="flex items-center gap-2 font-bold text-sm text-forest-950">
+                  <span class="w-6 h-6 rounded-lg bg-gold-500 text-white text-xs flex items-center justify-center">2</span>
+                  Puskesmas / Klinik &amp; Suntik TT
+                </div>
+                <p class="text-xs text-muted">Pemeriksaan kesehatan &amp; imunisasi pranikah.</p>
+                <ul class="text-xs text-forest-900 list-disc pl-4 space-y-1">
+                  <li>Cek tensi, berat badan, darah</li>
+                  <li>Suntik TT (Tetanus Toxoid)</li>
+                  <li>Dapat Surat Sehat &amp; Kartu TT</li>
+                </ul>
+              </div>
+              <div class="p-4 rounded-2xl bg-gold-50/60 border border-gold-200/80 space-y-2">
+                <div class="flex items-center gap-2 font-bold text-sm text-forest-950">
+                  <span class="w-6 h-6 rounded-lg bg-gold-500 text-white text-xs flex items-center justify-center">3</span>
+                  Lengkapi Dokumen ke KUA
+                </div>
+                <ul class="text-xs text-forest-900 list-disc pl-4 space-y-1">
+                  <li>KTP, KK, Akta Lahir kedua catin</li>
+                  <li>Pasfoto 2x3 &amp; 4x6 latar biru</li>
+                  <li>Surat Sehat, Kartu TT &amp; Materai 10.000</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 7. VIEW 4: RINCIAN BUDGET (BOTTOM-UP: KEBUTUHAN -> TOTAL BUDGET)
+    // =========================================================================
+    function renderBudget(container) {
+      const { totalNeeded, totalPaid, remaining, paidPct } = getBudgetSummary();
+
+      const filtered = budgetCatFilter === 'all'
+        ? state.budgetItems
+        : state.budgetItems.filter(i => i.category === budgetCatFilter);
+
+      const catFilterBtns = ['all', ...BUDGET_CATEGORIES].map(cat => `
+        <button onclick="budgetCatFilter='${cat}'; renderCurrentView();" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition ${
+          budgetCatFilter === cat ? 'bg-forest-800 text-gold-100' : 'bg-white text-muted border border-gold-200 hover:border-forest-700'
+        }">${cat === 'all' ? 'Semua' : cat}</button>
+      `).join('');
+
+      const rows = filtered.map(item => {
+        const isPaid = item.status === 'Sudah Lunas';
+        return `
+          <div class="flex items-center justify-between gap-3 p-4 rounded-2xl card-soft ${isPaid ? 'bg-forest-50/40 border-forest-200' : ''}">
+            <div class="flex items-start gap-3 min-w-0 flex-1">
+              <button onclick="toggleBudgetPaid('${item.id}')" title="Tandai Lunas / Belum" class="mt-0.5 w-6 h-6 rounded-full flex items-center justify-center shrink-0 border-2 transition ${
+                isPaid ? 'bg-forest-800 border-forest-800 text-gold-400' : 'border-gold-400 bg-white hover:bg-gold-50'
+              }">
+                ${isPaid ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
+              </button>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="font-bold text-sm ${isPaid ? 'text-muted line-through' : 'text-forest-950'}">${escapeHtml(item.name)}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isPaid ? 'bg-forest-100 text-forest-800' : 'bg-gold-100 text-gold-600'}">${item.status}</span>
+                </div>
+                <p class="text-xs text-muted mt-0.5">${escapeHtml(item.category)}${item.note ? ' • ' + escapeHtml(item.note) : ''}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="font-extrabold text-sm ${isPaid ? 'text-forest-700' : 'text-forest-950'}">${formatRp(item.amount)}</span>
+              <button onclick="openBudgetModal('${item.id}')" class="p-1.5 text-muted hover:text-forest-800 rounded-lg" title="Edit"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg></button>
+              <button onclick="deleteBudgetItem('${item.id}')" class="p-1.5 text-muted hover:text-forest-800 rounded-lg" title="Hapus"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg></button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="font-serif text-2xl font-bold text-forest-950">Rincian Budget Kebutuhan</h2>
+              <p class="text-xs sm:text-sm text-muted">Data semua kebutuhan pernikahanmu, total budget akan terhitung otomatis.</p>
+            </div>
+            <button onclick="openBudgetModal()" class="px-4 py-2.5 rounded-xl bg-forest-800 hover:bg-forest-900 text-gold-100 border border-gold-400/40 text-xs sm:text-sm font-bold shadow-sm transition">+ Tambah Kebutuhan</button>
+          </div>
+
+          <!-- 3 Kartu Ringkasan Bottom-up -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            <div class="rounded-2xl p-4 card-elegant">
+              <p class="text-xs text-muted font-semibold">Total Budget Dibutuhkan</p>
+              <p class="text-xl font-extrabold text-forest-950 mt-1">${formatRp(totalNeeded)}</p>
+              <p class="text-[11px] text-muted mt-0.5">${state.budgetItems.length} item kebutuhan</p>
+            </div>
+            <div class="rounded-2xl p-4 card-elegant bg-forest-50/40">
+              <p class="text-xs text-muted font-semibold">Sudah Terbayar / Lunas</p>
+              <p class="text-xl font-extrabold text-forest-700 mt-1">${formatRp(totalPaid)}</p>
+              <p class="text-[11px] text-forest-700 font-semibold mt-0.5">${paidPct}% terpenuhi</p>
+            </div>
+            <div class="rounded-2xl p-4 card-elegant bg-gold-50/50">
+              <p class="text-xs text-muted font-semibold">Sisa yang Dibutuhkan</p>
+              <p class="text-xl font-extrabold text-gold-600 mt-1">${formatRp(remaining)}</p>
+              <p class="text-[11px] text-muted mt-0.5">Belum terbayar</p>
+            </div>
+          </div>
+
+          <!-- Progress Bar Pelunasan -->
+          <div class="rounded-2xl p-4 card-soft space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-forest-900">Progres Pelunasan Dana</span>
+              <span class="font-bold text-gold-600">${paidPct}% (${formatRp(totalPaid)} / ${formatRp(totalNeeded)})</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-gold-50 border border-gold-200 overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-forest-800 to-forest-600 rounded-full transition-all duration-500" style="width: ${paidPct}%"></div>
+            </div>
+          </div>
+
+          <!-- Filter Kategori -->
+          <div class="flex gap-2 overflow-x-auto pb-1 no-scrollbar">${catFilterBtns}</div>
+
+          <!-- Daftar Item Kebutuhan -->
+          <div class="space-y-3">
+            ${rows || `
+              <div class="rounded-2xl p-8 text-center card-soft space-y-3">
+                <p class="text-sm text-muted">Belum ada kebutuhan yang didata${budgetCatFilter !== 'all' ? ' di kategori ini' : ''}.</p>
+                <div class="flex flex-wrap justify-center gap-2">
+                  <button onclick="openBudgetModal()" class="px-4 py-2 rounded-xl bg-forest-800 text-gold-100 text-xs font-bold">+ Tambah Kebutuhan Pertama</button>
+                  ${state.budgetItems.length === 0 ? `<button onclick="seedEmptyBudgetCategories()" class="px-4 py-2 rounded-xl bg-gold-50 text-forest-800 border border-gold-200 text-xs font-bold hover:bg-gold-100">Isi Template Kategori (Rp 0)</button>` : ''}
+                </div>
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function seedEmptyBudgetCategories() {
+      const templates = [
+        { name: 'Biaya KUA / Penghulu', category: 'Administrasi KUA' },
+        { name: 'Mahar Pernikahan', category: 'Mahar' },
+        { name: 'Busana Pengantin & MUA', category: 'Busana & MUA' },
+        { name: 'Katering & Konsumsi', category: 'Katering & Konsumsi' },
+        { name: 'Dekorasi & Tempat Acara', category: 'Dekorasi & Venue' },
+        { name: 'Foto & Video Dokumentasi', category: 'Dokumentasi' },
+        { name: 'Undangan & Souvenir', category: 'Undangan & Souvenir' }
+      ];
+      templates.forEach(t => {
+        state.budgetItems.push({
+          id: uid('b'),
+          name: t.name,
+          category: t.category,
+          amount: 0,
+          status: 'Belum Dibayar',
+          note: ''
+        });
+      });
+      saveState();
+      renderCurrentView();
+      showToast('Template kebutuhan ditambahkan! Tinggal isi estimasi biayanya.');
+    }
+
+    function toggleBudgetPaid(id) {
+      const item = state.budgetItems.find(b => b.id === id);
+      if (item) {
+        item.status = item.status === 'Sudah Lunas' ? 'Belum Dibayar' : 'Sudah Lunas';
+        saveState();
+        renderCurrentView();
+      }
+    }
+
+    function openBudgetModal(editId = null) {
+      const item = editId ? state.budgetItems.find(b => b.id === editId) : null;
+      const catOptions = BUDGET_CATEGORIES.map(c =>
+        `<option value="${c}" ${item?.category === c ? 'selected' : ''}>${c}</option>`
+      ).join('');
+
+      openModal(`
+        <form onsubmit="submitBudgetItem(event, '${editId || ''}')" class="p-6 space-y-4">
+          <h3 class="font-serif text-lg font-bold text-forest-950">${item ? 'Edit Kebutuhan' : 'Tambah Kebutuhan Baru'}</h3>
+          <div>
+            <label class="block text-xs font-bold text-muted mb-1">Nama Kebutuhan</label>
+            <input id="b-name" type="text" required value="${item ? escapeHtml(item.name) : ''}" placeholder="Contoh: Katering 200 porsi / MUA Akad" class="w-full px-3.5 py-2.5 rounded-xl border border-gold-200 text-sm focus:outline-none focus:border-forest-800" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-muted mb-1">Kategori</label>
+            <select id="b-cat" class="w-full px-3 py-2.5 rounded-xl border border-gold-200 text-sm bg-white">${catOptions}</select>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-muted mb-1">Estimasi Biaya (Rp)</label>
+              <input id="b-amount" type="number" min="0" required value="${item ? item.amount : ''}" placeholder="0" class="w-full px-3.5 py-2.5 rounded-xl border border-gold-200 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-muted mb-1">Status</label>
+              <select id="b-status" class="w-full px-3 py-2.5 rounded-xl border border-gold-200 text-sm bg-white">
+                <option value="Belum Dibayar" ${item?.status === 'Belum Dibayar' ? 'selected' : ''}>Belum Dibayar</option>
+                <option value="Sudah Lunas" ${item?.status === 'Sudah Lunas' ? 'selected' : ''}>Sudah Lunas</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-muted mb-1">Catatan (opsional)</label>
+            <input id="b-note" type="text" value="${item ? escapeHtml(item.note) : ''}" placeholder="Contoh: Vendor A / DP 50%" class="w-full px-3.5 py-2.5 rounded-xl border border-gold-200 text-sm" />
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-muted bg-forest-50">Batal</button>
+            <button type="submit" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-forest-800">Simpan</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function submitBudgetItem(e, editId) {
+      e.preventDefault();
+      const data = {
+        name: document.getElementById('b-name').value.trim(),
+        category: document.getElementById('b-cat').value,
+        amount: Number(document.getElementById('b-amount').value) || 0,
+        status: document.getElementById('b-status').value,
+        note: document.getElementById('b-note').value.trim()
+      };
+      if (editId) {
+        const idx = state.budgetItems.findIndex(b => b.id === editId);
+        if (idx > -1) state.budgetItems[idx] = { ...state.budgetItems[idx], ...data };
+      } else {
+        state.budgetItems.push({ id: uid('b'), ...data });
+      }
+      saveState();
+      closeModal();
+      renderCurrentView();
+      showToast('Rincian kebutuhan tersimpan');
+    }
+
+    function deleteBudgetItem(id) {
+      showConfirm('Hapus Kebutuhan', 'Yakin ingin menghapus item kebutuhan ini?', () => {
+        state.budgetItems = state.budgetItems.filter(b => b.id !== id);
+        saveState();
+        renderCurrentView();
+        showToast('Item dihapus');
+      });
+    }
+
+    // =========================================================================
+    // 8. VIEW 5: MAHAR PERNIKAHAN
+    // =========================================================================
+    function renderMahar(container) {
+      const totalItems = state.maharItems.length;
+      const readyItems = state.maharItems.filter(i => i.done).length;
+      const totalValue = state.maharItems.reduce((s, i) => s + (Number(i.price) || 0), 0);
+      const pct = totalItems ? Math.round((readyItems / totalItems) * 100) : 0;
+
+      const listHtml = state.maharItems.map(item => `
+        <div class="flex items-center justify-between gap-3 p-4 rounded-2xl card-soft ${item.done ? 'bg-forest-50/40 border-forest-200' : ''}">
+          <div class="flex items-start gap-3 min-w-0 flex-1">
+            <button onclick="toggleMaharItem('${item.id}')" class="mt-0.5 w-6 h-6 rounded-full flex items-center justify-center shrink-0 border-2 transition ${
+              item.done ? 'bg-forest-800 border-forest-800 text-gold-400' : 'border-gold-400 bg-white hover:bg-gold-50'
+            }">
+              ${item.done ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
+            </button>
+            <div class="min-w-0">
+              <p class="text-sm font-bold ${item.done ? 'text-muted line-through' : 'text-forest-950'}">${escapeHtml(item.name)}</p>
+              <div class="flex items-center gap-2 flex-wrap mt-0.5">
+                ${item.note ? `<span class="text-xs text-muted">${escapeHtml(item.note)}</span>` : ''}
+                ${item.link ? `<a href="${escapeHtml(item.link)}" target="_blank" rel="noopener" class="text-[11px] text-gold-600 hover:underline font-semibold">🔗 Link</a>` : ''}
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="text-xs sm:text-sm font-bold ${item.price > 0 ? 'text-forest-900' : 'text-muted font-normal'}">
+              ${item.price > 0 ? formatRp(item.price) : 'Belum diisi'}
+            </span>
+            <button onclick="openMaharModal('${item.id}')" class="p-1.5 text-muted hover:text-forest-800" title="Edit"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg></button>
+            <button onclick="deleteMaharItem('${item.id}')" class="p-1.5 text-muted hover:text-forest-800" title="Hapus"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg></button>
+          </div>
+        </div>
+      `).join('');
+
+      container.innerHTML = `
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="font-serif text-2xl font-bold text-forest-950">Mahar Pernikahan</h2>
+              <p class="text-xs sm:text-sm text-muted">Mencatat dan memantau persiapan mahar pernikahan.</p>
+            </div>
+            <button onclick="openMaharModal()" class="px-4 py-2.5 rounded-xl bg-forest-800 hover:bg-forest-900 text-gold-100 border border-gold-400/40 text-xs sm:text-sm font-bold shadow-sm transition">+ Tambah Item Mahar</button>
+          </div>
+
+          <!-- Ringkasan Progres Mahar -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div class="rounded-2xl p-4 card-elegant">
+              <div class="flex items-center justify-between mb-2">
+                <p class="text-xs text-muted font-semibold">Progres Kesiapan Mahar</p>
+                <span class="text-xs font-bold text-forest-800">${readyItems}/${totalItems} Item Siap (${pct}%)</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-forest-50 border border-forest-100 overflow-hidden">
+                <div class="h-full bg-forest-700 rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+              </div>
+            </div>
+            <div class="rounded-2xl p-4 card-elegant bg-gold-50/50">
+              <p class="text-xs text-muted font-semibold">Total Nilai Mahar</p>
+              <p class="text-xl font-extrabold text-gold-600 mt-1">${formatRp(totalValue)}</p>
+            </div>
+          </div>
+
+          <!-- Daftar Item Mahar -->
+          <div class="space-y-3">
+            ${listHtml || '<div class="rounded-2xl p-8 text-center text-sm text-muted card-soft">Belum ada item mahar. Klik "+ Tambah Item Mahar" untuk mulai mencatat.</div>'}
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleMaharItem(id) {
+      const item = state.maharItems.find(i => i.id === id);
+      if (item) {
+        item.done = !item.done;
+        saveState();
+        renderCurrentView();
+      }
+    }
+
+    function openMaharModal(editId = null) {
+      const item = editId ? state.maharItems.find(i => i.id === editId) : null;
+      openModal(`
+        <form onsubmit="submitMaharItem(event, '${editId || ''}')" class="p-6 space-y-4">
+          <h3 class="font-serif text-lg font-bold text-forest-950">${item ? 'Edit Item Mahar' : 'Tambah Item Mahar'}</h3>
+          <div>
+            <label class="block text-xs font-bold text-muted mb-1">Nama Item Mahar</label>
+            <input id="m-name" type="text" required value="${item ? escapeHtml(item.name) : ''}" placeholder="Contoh: Logam Mulia 10 Gram" class="w-full px-3.5 py-2.5 rounded-xl border border-gold-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-muted mb-1">Estimasi / Harga Beli (Rp) — opsional</label>
+            <input id="m-price" type="number" min="0" value="${item && item.price ? item.price : ''}" placeholder="0" class="w-full px-3.5 py-2.5 rounded-xl border border-gold-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-muted mb-1">Catatan (opsional)</label>
+            <input id="m-note" type="text" value="${item ? escapeHtml(item.note) : ''}" placeholder="Contoh: Antam CertiCard / Warna emas" class="w-full px-3.5 py-2.5 rounded-xl border border-gold-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-muted mb-1">Link Pembelian (opsional)</label>
+            <input id="m-link" type="url" value="${item ? escapeHtml(item.link) : ''}" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl border border-gold-200 text-sm" />
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-muted bg-forest-50">Batal</button>
+            <button type="submit" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-forest-800">Simpan</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function submitMaharItem(e, editId) {
+      e.preventDefault();
+      const data = {
+        name: document.getElementById('m-name').value.trim(),
+        price: Number(document.getElementById('m-price').value) || 0,
+        note: document.getElementById('m-note').value.trim(),
+        link: document.getElementById('m-link').value.trim()
+      };
+      if (editId) {
+        const idx = state.maharItems.findIndex(i => i.id === editId);
+        if (idx > -1) state.maharItems[idx] = { ...state.maharItems[idx], ...data };
+      } else {
+        state.maharItems.push({ id: uid('m'), ...data, done: false });
+      }
+      saveState();
+      closeModal();
+      renderCurrentView();
+      showToast('Item mahar tersimpan');
+    }
+
+    function deleteMaharItem(id) {
+      showConfirm('Hapus Item Mahar', 'Yakin ingin menghapus item mahar ini?', () => {
+        state.maharItems = state.maharItems.filter(i => i.id !== id);
+        saveState();
+        renderCurrentView();
+        showToast('Item mahar dihapus');
+      });
+    }
+
+    // =========================================================================
+    // 9. VIEW 6: DAFTAR TAMU
+    // =========================================================================
+    function renderTamu(container) {
+      const totalPeople = state.guests.reduce((s, g) => s + (Number(g.count) || 1), 0);
+      const confirmed = state.guests.filter(g => g.status === 'Konfirmasi Hadir').reduce((s, g) => s + (Number(g.count) || 1), 0);
+
+      const q = guestSearch.toLowerCase();
+      const list = state.guests.filter(g =>
+        (guestFilter === 'all' || g.side === guestFilter) &&
+        (!q || g.name.toLowerCase().includes(q))
+      );
+
+      const badge = (st) => {
+        if (st === 'Konfirmasi Hadir') return 'bg-forest-100 text-forest-800';
+        if (st === 'Sudah Diundang') return 'bg-gold-100 text-gold-600';
+        return 'bg-slate-100 text-slate-600';
+      };
+
+      const rows = list.map(g => `
+        <div class="flex items-center justify-between gap-3 p-4 rounded-2xl card-soft">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="font-bold text-forest-950 text-sm">${escapeHtml(g.name)}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-gold-50 text-gold-600 border border-gold-200">${escapeHtml(g.side)}</span>
+            </div>
+            <div class="flex items-center gap-2 mt-1">
+              <span class="text-xs text-muted">${g.count} Orang</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${badge(g.status)}">${g.status}</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button onclick="openGuestModal('${g.id}')" class="p-1.5 text-muted hover:text-forest-800"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg></button>
+            <button onclick="deleteGuest('${g.id}')" class="p-1.5 text-muted hover:text-forest-800"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg></button>
+          </div>
+        </div>
+      `).join('');
+
+      container.innerHTML = `
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="font-serif text-2xl font-bold text-forest-950">Daftar Tamu</h2>
+              <p class="text-xs sm:text-sm text-muted">Kelola daftar undangan pihak Ahmad, pihak Maimunah, &amp; bersama.</p>
+            </div>
+            <button onclick="openGuestModal()" class="px-4 py-2.5 rounded-xl bg-forest-800 hover:bg-forest-900 text-gold-100 border border-gold-400/40 text-xs sm:text-sm font-bold shadow-sm">+ Tambah Tamu</button>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3">
+            <div class="rounded-2xl p-3.5 card-elegant text-center">
+              <p class="text-[11px] text-muted font-semibold">Undangan</p>
+              <p class="text-lg font-extrabold text-forest-950">${state.guests.length}</p>
+            </div>
+            <div class="rounded-2xl p-3.5 card-elegant text-center">
+              <p class="text-[11px] text-muted font-semibold">Total Tamu</p>
+              <p class="text-lg font-extrabold text-gold-600">${totalPeople} Org</p>
+            </div>
+            <div class="rounded-2xl p-3.5 card-elegant text-center">
+              <p class="text-[11px] text-muted font-semibold">Hadir</p>
+              <p class="text-lg font-extrabold text-forest-700">${confirmed} Org</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <input type="text" value="${escapeHtml(guestSearch)}" oninput="guestSearch=this.value; renderCurrentView();" placeholder="Cari nama tamu..." class="flex-1 px-3.5 py-2 rounded-xl bg-white border border-gold-200 text-xs focus:outline-none focus:border-forest-800" />
+            <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+              ${['all', 'Pihak Ahmad', 'Pihak Maimunah', 'Bersama'].map(f => `
+                <button onclick="guestFilter='${f}'; renderCurrentView();" class="shrink-0 px-3 py-2 rounded-xl text-xs font-bold transition ${
+                  guestFilter === f ? 'bg-forest-800 text-gold-100' : 'bg-white text-muted border border-gold-200'
+                }">${f === 'all' ? 'Semua' : f}</button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            ${rows || '<div class="rounded-2xl p-8 text-center text-sm text-muted card-soft">Belum ada tamu di daftar. Klik "+ Tambah Tamu" untuk mulai mencatat.</div>'}
+          </div>
+        </div>
+      `;
+    }
+
+    function openGuestModal(editId = null) {
+      const g = editId ? state.guests.find(x => x.id === editId) : null;
+      openModal(`
+        <form onsubmit="submitGuest(event, '${editId || ''}')" class="p-6 space-y-4">
+          <h3 class="font-serif text-lg font-bold text-forest-950">${g ? 'Edit Tamu' : 'Tambah Tamu'}</h3>
+          <div>
+            <label class="block text-xs font-bold text-muted mb-1">Nama Tamu / Keluarga</label>
+            <input id="g-name" type="text" required value="${g ? escapeHtml(g.name) : ''}" class="w-full px-3.5 py-2.5 rounded-xl border border-gold-200 text-sm" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-muted mb-1">Pihak Keluarga</label>
+              <select id="g-side" class="w-full px-3 py-2.5 rounded-xl border border-gold-200 text-sm bg-white">
+                <option ${g?.side === 'Pihak Ahmad' ? 'selected' : ''}>Pihak Ahmad</option>
+                <option ${g?.side === 'Pihak Maimunah' ? 'selected' : ''}>Pihak Maimunah</option>
+                <option ${g?.side === 'Bersama' ? 'selected' : ''}>Bersama</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-muted mb-1">Jumlah Orang (Pax)</label>
+              <input id="g-count" type="number" min="1" required value="${g ? g.count : 2}" class="w-full px-3.5 py-2.5 rounded-xl border border-gold-200 text-sm" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-muted mb-1">Status Undangan</label>
+            <select id="g-status" class="w-full px-3 py-2.5 rounded-xl border border-gold-200 text-sm bg-white">
+              <option ${g?.status === 'Belum Diundang' ? 'selected' : ''}>Belum Diundang</option>
+              <option ${g?.status === 'Sudah Diundang' ? 'selected' : ''}>Sudah Diundang</option>
+              <option ${g?.status === 'Konfirmasi Hadir' ? 'selected' : ''}>Konfirmasi Hadir</option>
+            </select>
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-muted bg-forest-50">Batal</button>
+            <button type="submit" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-forest-800">Simpan</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function submitGuest(e, editId) {
+      e.preventDefault();
+      const data = {
+        name: document.getElementById('g-name').value.trim(),
+        side: document.getElementById('g-side').value,
+        count: Number(document.getElementById('g-count').value) || 1,
+        status: document.getElementById('g-status').value
+      };
+      if (editId) {
+        const idx = state.guests.findIndex(x => x.id === editId);
+        if (idx > -1) state.guests[idx] = { ...state.guests[idx], ...data };
+      } else {
+        state.guests.push({ id: uid('g'), ...data });
+      }
+      saveState();
+      closeModal();
+      renderCurrentView();
+      showToast('Daftar tamu diperbarui');
+    }
+
+    function deleteGuest(id) {
+      state.guests = state.guests.filter(x => x.id !== id);
+      saveState();
+      renderCurrentView();
+      showToast('Tamu dihapus');
+    }
+
+    // =========================================================================
+    // 10. VIEW 7: AKAD & RESEPSI
+    // =========================================================================
+    function renderAkad(container) {
+      const rundownHtml = state.rundown.map(r => `
+        <div class="flex items-center justify-between gap-3 p-4 rounded-2xl card-soft">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <span class="px-2.5 py-1.5 rounded-xl bg-forest-50 text-forest-800 border border-gold-200 font-extrabold text-xs shrink-0">${escapeHtml(r.time)}</span>
+            <div class="min-w-0">
+              <p class="font-bold text-forest-950 text-sm truncate">${escapeHtml(r.title)}</p>
+              <p class="text-xs text-muted">PIC: ${escapeHtml(r.pic || '-')}</p>
+            </div>
+          </div>
+          <button onclick="deleteRundown('${r.id}')" class="p-1.5 text-muted hover:text-forest-800 shrink-0"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg></button>
+        </div>
+      `).join('');
+
+      container.innerHTML = `
+        <div class="space-y-6">
+          <div>
+            <h2 class="font-serif text-2xl font-bold text-forest-950">Akad &amp; Resepsi</h2>
+            <p class="text-xs sm:text-sm text-muted">Atur jadwal &amp; lokasi acara (tanggal akad otomatis mengaktifkan Hitung Mundur di Dashboard).</p>
+          </div>
+
+          <form onsubmit="saveAkadDetails(event)" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="rounded-2xl p-5 card-elegant space-y-3">
+              <span class="inline-block px-3 py-1 rounded-full bg-forest-50 text-forest-800 border border-gold-200 text-xs font-bold">💍 Detail Akad Nikah</span>
+              <div>
+                <label class="block text-xs font-bold text-muted mb-1">Tanggal &amp; Jam Akad</label>
+                <input id="ak-date" type="datetime-local" value="${state.profile.akadDate}" class="w-full px-3.5 py-2 rounded-xl border border-gold-200 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-muted mb-1">Tempat / Lokasi Akad</label>
+                <input id="ak-loc" type="text" value="${escapeHtml(state.profile.akadLocation)}" placeholder="Contoh: Masjid / Rumah Mempelai" class="w-full px-3.5 py-2 rounded-xl border border-gold-200 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-muted mb-1">Catatan Akad</label>
+                <input id="ak-note" type="text" value="${escapeHtml(state.profile.akadNote)}" placeholder="Contoh: Busana putih / adat" class="w-full px-3.5 py-2 rounded-xl border border-gold-200 text-sm" />
+              </div>
+            </div>
+
+            <div class="rounded-2xl p-5 card-elegant space-y-3">
+              <span class="inline-block px-3 py-1 rounded-full bg-gold-50 text-gold-600 border border-gold-200 text-xs font-bold">🎉 Detail Resepsi</span>
+              <div>
+                <label class="block text-xs font-bold text-muted mb-1">Tanggal &amp; Jam Resepsi</label>
+                <input id="rs-date" type="datetime-local" value="${state.profile.resepsiDate}" class="w-full px-3.5 py-2 rounded-xl border border-gold-200 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-muted mb-1">Tempat / Lokasi Resepsi</label>
+                <input id="rs-loc" type="text" value="${escapeHtml(state.profile.resepsiLocation)}" placeholder="Contoh: Gedung Serbaguna" class="w-full px-3.5 py-2 rounded-xl border border-gold-200 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-muted mb-1">Catatan Resepsi</label>
+                <input id="rs-note" type="text" value="${escapeHtml(state.profile.resepsiNote)}" placeholder="Contoh: Tema hijau zamrud &amp; emas" class="w-full px-3.5 py-2 rounded-xl border border-gold-200 text-sm" />
+              </div>
+            </div>
+
+            <div class="md:col-span-2 flex justify-end">
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-forest-800 hover:bg-forest-900 text-gold-100 border border-gold-400/40 text-sm font-bold shadow-sm">Simpan Jadwal Akad &amp; Resepsi</button>
+            </div>
+          </form>
+
+          <div class="space-y-3 pt-2">
+            <div class="flex items-center justify-between">
+              <h3 class="font-serif font-bold text-forest-950 text-lg">Susunan Acara (Rundown)</h3>
+              <button onclick="openRundownModal()" class="px-3.5 py-2 rounded-xl bg-gold-50 hover:bg-gold-100 text-forest-800 border border-gold-200 text-xs font-bold">+ Tambah Acara</button>
+            </div>
+            ${rundownHtml || '<p class="text-sm text-muted text-center py-6 rounded-2xl card-soft">Belum ada susunan acara. Klik "+ Tambah Acara" untuk menyusun rundown.</p>'}
+          </div>
+        </div>
+      `;
+    }
+
+    function saveAkadDetails(e) {
+      e.preventDefault();
+      state.profile.akadDate = document.getElementById('ak-date').value;
+      state.profile.akadLocation = document.getElementById('ak-loc').value.trim();
+      state.profile.akadNote = document.getElementById('ak-note').value.trim();
+      state.profile.resepsiDate = document.getElementById('rs-date').value;
+      state.profile.resepsiLocation = document.getElementById('rs-loc').value.trim();
+      state.profile.resepsiNote = document.getElementById('rs-note').value.trim();
+      saveState();
+      showToast('Jadwal Akad & Resepsi tersimpan!');
+    }
+
+    function openRundownModal() {
+      openModal(`
+        <form onsubmit="submitRundown(event)" class="p-6 space-y-4">
+          <h3 class="font-serif text-lg font-bold text-forest-950">Tambah Susunan Acara</h3>
+          <div class="grid grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-muted mb-1">Jam</label>
+              <input id="rd-time" type="time" required value="08:00" class="w-full px-3 py-2.5 rounded-xl border border-gold-200 text-sm" />
+            </div>
+            <div class="col-span-2">
+              <label class="block text-xs font-bold text-muted mb-1">Nama Acara</label>
+              <input id="rd-title" type="text" required placeholder="Contoh: Ijab Kabul" class="w-full px-3.5 py-2.5 rounded-xl border border-gold-200 text-sm" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-muted mb-1">PIC / Catatan</label>
+            <input id="rd-pic" type="text" placeholder="Contoh: Penghulu &amp; MC" class="w-full px-3.5 py-2.5 rounded-xl border border-gold-200 text-sm" />
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-muted bg-forest-50">Batal</button>
+            <button type="submit" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-forest-800">Simpan</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function submitRundown(e) {
+      e.preventDefault();
+      state.rundown.push({
+        id: uid('rd'),
+        time: document.getElementById('rd-time').value,
+        title: document.getElementById('rd-title').value.trim(),
+        pic: document.getElementById('rd-pic').value.trim()
+      });
+      state.rundown.sort((a, b) => a.time.localeCompare(b.time));
+      saveState();
+      closeModal();
+      renderCurrentView();
+      showToast('Acara ditambahkan');
+    }
+
+    function deleteRundown(id) {
+      state.rundown = state.rundown.filter(r => r.id !== id);
+      saveState();
+      renderCurrentView();
+      showToast('Acara dihapus');
+    }
+
+    // =========================================================================
+    // 11. VIEW 8: AKUN & SINKRONISASI 2 SMARTPHONE (OFFLINE)
+    // =========================================================================
+    function renderAkun(container) {
+      container.innerHTML = `
+        <div class="space-y-6">
+          <div>
+            <h2 class="font-serif text-2xl font-bold text-forest-950">Akun &amp; Sinkronisasi 2 HP</h2>
+            <p class="text-xs sm:text-sm text-muted">Atur profil pasangan dan samakan data antara HP Ahmad &amp; HP Maimunah secara offline.</p>
+          </div>
+
+          <!-- Sinkronisasi 2 HP -->
+          <div class="bg-gradient-to-br from-forest-50 via-white to-gold-50/50 rounded-2xl p-5 sm:p-6 card-elegant space-y-5">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-forest-800 text-gold-400 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+              </div>
+              <div>
+                <h3 class="font-serif font-bold text-forest-950 text-base">Sinkronisasi 2 Smartphone (Offline)</h3>
+                <p class="text-xs text-muted">Tanpa server! Kirim data ke HP pasangan lewat WhatsApp, SMS, atau Bluetooth/Quick Share.</p>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 border border-gold-200/80 space-y-3">
+              <h4 class="font-bold text-sm text-forest-950">Metode 1: Kode Sinkronisasi (Copy-Paste via WA)</h4>
+              <p class="text-xs text-muted">1. Klik <b>Salin Kode Sinkronisasi</b> lalu kirim ke WA pasangan. 2. Di HP pasangan, tempel kode di bawah lalu klik <b>Terapkan Kode</b>.</p>
+              <button onclick="copySyncCode()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-forest-800 hover:bg-forest-900 text-gold-100 border border-gold-400/40 text-xs font-bold shadow-sm transition">
+                📋 Salin Kode Sinkronisasi
+              </button>
+              <div class="pt-2 space-y-2">
+                <textarea id="sync-code-input" rows="3" placeholder="Tempel Kode Sinkronisasi dari HP pasangan di sini..." class="w-full p-3 rounded-xl border border-gold-200 text-xs focus:outline-none focus:border-forest-800"></textarea>
+                <button onclick="applySyncCode()" class="px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-600 text-forest-950 text-xs font-bold transition">
+                  Terapkan Kode dari Pasangan
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 border border-gold-200/80 space-y-3">
+              <h4 class="font-bold text-sm text-forest-950">Metode 2: File Cadangan (.json) via Bluetooth / Quick Share</h4>
+              <div class="flex flex-wrap gap-2.5">
+                <button onclick="exportJsonFile()" class="px-4 py-2.5 rounded-xl bg-forest-50 hover:bg-forest-100 text-forest-800 border border-forest-200 text-xs font-bold transition">
+                  ⬇️ Unduh File Cadangan (.json)
+                </button>
+                <label class="cursor-pointer px-4 py-2.5 rounded-xl bg-gold-50 hover:bg-gold-100 text-gold-600 border border-gold-200 text-xs font-bold transition">
+                  ⬆️ Impor File (.json)
+                  <input type="file" accept=".json,application/json" onchange="importJsonFile(event)" class="hidden" />
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pengaturan Musik Latar -->
+          <div class="rounded-2xl p-5 sm:p-6 card-elegant space-y-4">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-forest-50 text-forest-800 border border-gold-200 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5 text-gold-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/></svg>
+                </div>
+                <div>
+                  <h3 class="font-serif font-bold text-forest-950 text-base">Pengaturan Musik Latar</h3>
+                  <p id="akun-music-status" class="text-xs text-muted">${isMusicPlaying ? 'Sedang diputar: ' + escapeHtml(musicFileName) : 'Musik dijeda (' + escapeHtml(musicFileName) + ')'}</p>
+                </div>
+              </div>
+              <button onclick="toggleMusic()" class="px-4 py-2 rounded-xl bg-forest-800 hover:bg-forest-900 text-gold-100 border border-gold-400/40 text-xs font-bold transition">
+                ${isMusicPlaying ? '⏸ Jeda' : '▶ Putar'}
+              </button>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-xs font-semibold text-muted">
+                <span>Volume Musik</span>
+                <span id="music-vol-label">${Math.round(musicVolume * 100)}%</span>
+              </div>
+              <input type="range" min="0" max="1" step="0.05" value="${musicVolume}" oninput="setMusicVolume(this.value)"
+                class="w-full accent-forest-800 cursor-pointer" />
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-gold-50/70 border border-gold-200/80 text-xs text-forest-900 space-y-2">
+              <p><b>Cara pasang permanen di GitHub:</b> Siapkan lagu MP3 favoritmu, ubah namanya menjadi <code class="px-1.5 py-0.5 rounded bg-white border border-gold-200 font-bold">musik.mp3</code>, lalu unggah ke repositori GitHub di folder yang sama dengan <code class="px-1.5 py-0.5 rounded bg-white border border-gold-200 font-bold">index.html</code>.</p>
+              <div class="pt-1">
+                <label class="inline-flex items-center gap-2 cursor-pointer px-3.5 py-2 rounded-xl bg-white hover:bg-forest-50 text-forest-800 border border-gold-200 font-bold text-xs shadow-xs transition">
+                  🎵 Uji Coba Pilih MP3 dari HP
+                  <input type="file" accept="audio/*" onchange="handleLocalAudioUpload(event)" class="hidden" />
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pengaturan Profil -->
+          <form onsubmit="saveProfileForm(event)" class="rounded-2xl p-5 sm:p-6 card-elegant space-y-4">
+            <h3 class="font-serif font-bold text-forest-950 text-lg">Profil Pasangan</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-muted mb-1">Nama Pasangan</label>
+                <input id="p-name" type="text" required value="${escapeHtml(state.profile.coupleName)}" class="w-full px-3.5 py-2.5 rounded-xl border border-gold-200 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-muted mb-1">Tanggal &amp; Jam Akad</label>
+                <input id="p-akad" type="datetime-local" value="${state.profile.akadDate}" class="w-full px-3.5 py-2.5 rounded-xl border border-gold-200 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-muted mb-1">Tanggal &amp; Jam Resepsi</label>
+                <input id="p-resepsi" type="datetime-local" value="${state.profile.resepsiDate}" class="w-full px-3.5 py-2.5 rounded-xl border border-gold-200 text-sm" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-muted mb-1.5">Foto Pasangan (Tersimpan Lokal &amp; Otomatis Dikompresi)</label>
+              <div class="flex flex-wrap items-center gap-3">
+                <input type="file" accept="image/*" onchange="handlePhotoUpload(event)" class="text-xs text-muted file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border file:border-gold-200 file:text-xs file:font-bold file:bg-gold-50 file:text-forest-800 hover:file:bg-gold-100" />
+                ${state.profile.photo ? `<button type="button" onclick="removePhoto()" class="px-3 py-2 rounded-xl text-xs font-bold text-rose-600 bg-rose-50 hover:bg-rose-100">Hapus Foto</button>` : ''}
+              </div>
+            </div>
+            <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-forest-800 hover:bg-forest-900 text-gold-100 border border-gold-400/40 text-sm font-bold shadow-sm">Simpan Perubahan</button>
+              <button type="button" onclick="confirmResetData()" class="px-4 py-2.5 rounded-xl text-xs font-bold text-rose-700 bg-rose-50 hover:bg-rose-100">Reset Semua Data</button>
+            </div>
+          </form>
+        </div>
+      `;
+    }
+
+    function saveProfileForm(e) {
+      e.preventDefault();
+      state.profile.coupleName = document.getElementById('p-name').value.trim() || 'Ahmad & Maimunah';
+      state.profile.akadDate = document.getElementById('p-akad').value;
+      state.profile.resepsiDate = document.getElementById('p-resepsi').value;
+      saveState();
+      updateHeader();
+      showToast('Profil berhasil disimpan!');
+    }
+
+    function handlePhotoUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const maxDim = 240;
+          let w = img.width, h = img.height;
+          if (w > h) { if (w > maxDim) { h *= maxDim / w; w = maxDim; } }
+          else { if (h > maxDim) { w *= maxDim / h; h = maxDim; } }
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          state.profile.photo = canvas.toDataURL('image/jpeg', 0.72);
+          saveState();
+          renderCurrentView();
+          showToast('Foto pasangan diperbarui');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removePhoto() {
+      state.profile.photo = '';
+      saveState();
+      renderCurrentView();
+      showToast('Foto dihapus');
+    }
+
+    function encodeSyncData(obj) {
+      return 'WPAM2:' + btoa(unescape(encodeURIComponent(JSON.stringify(obj))));
+    }
+
+    function decodeSyncData(str) {
+      const clean = str.trim().replace(/^WPAM[12]:/, '');
+      return JSON.parse(decodeURIComponent(escape(atob(clean))));
+    }
+
+    function copySyncCode() {
+      try {
+        const code = encodeSyncData(state);
+        const ta = document.createElement('textarea');
+        ta.value = code;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('Kode Sinkronisasi disalin! Kirim ke WA pasangan.');
+      } catch (e) {
+        showToast('Gagal menyalin kode.', 'error');
+      }
+    }
+
+    function applySyncCode() {
+      const val = document.getElementById('sync-code-input').value.trim();
+      if (!val) {
+        showToast('Tempel kode sinkronisasi terlebih dahulu.', 'error');
+        return;
+      }
+      try {
+        const parsed = decodeSyncData(val);
+        if (!parsed.profile || !parsed.stages) throw new Error('Invalid');
+        showConfirm('Terapkan Data Pasangan?', 'Data di HP ini akan diganti dengan data terbaru dari kode pasangan.', () => {
+          state = { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...parsed };
+          saveState();
+          renderCurrentView();
+          showToast('Sinkronisasi berhasil diterapkan!');
+        }, 'Ya, Terapkan');
+      } catch (e) {
+        showToast('Kode tidak valid atau terpotong.', 'error');
+      }
+    }
+
+    function exportJsonFile() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `wedding-ahmad-maimunah-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('File cadangan (.json) berhasil diunduh');
+    }
+
+    function importJsonFile(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (!parsed.profile || !parsed.stages) throw new Error('Invalid');
+          showConfirm('Impor File Cadangan?', 'Data saat ini akan diganti dengan isi file cadangan tersebut.', () => {
+            state = { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...parsed };
+            saveState();
+            renderCurrentView();
+            showToast('Data berhasil diimpor!');
+          }, 'Ya, Impor');
+        } catch (err) {
+          showToast('File .json tidak valid.', 'error');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function confirmResetData() {
+      showConfirm('Reset Semua Data?', 'Semua progres, ceklis, dan catatan akan dikosongkan kembali seperti awal.', () => {
+        state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+        saveState();
+        renderCurrentView();
+        showToast('Semua data telah dikosongkan');
+      }, 'Reset Data');
+    }
+
+    // =========================================================================
+    // 11.5 KONTROL LAYAR PEMBUKA & MUSIK MP3 PRIBADI
+    // =========================================================================
+    let isMusicPlaying = false;
+    let musicVolume = 0.7;
+    let musicFileName = 'musik.mp3';
+    let localAudioUrl = null;
+
+    function getAudioEl() {
+      return document.getElementById('bgMusic');
+    }
+
+    function updateMusicUI() {
+      const iconWrap = document.getElementById('floating-music-icon');
+      const btn = document.getElementById('floating-music-btn');
+      if (iconWrap && btn) {
+        if (isMusicPlaying) {
+          iconWrap.classList.add('animate-spin-slow');
+          btn.classList.add('ring-4', 'ring-gold-400/30');
+        } else {
+          iconWrap.classList.remove('animate-spin-slow');
+          btn.classList.remove('ring-4', 'ring-gold-400/30');
+        }
+      }
+      if (currentTab === 'akun') {
+        const statusEl = document.getElementById('akun-music-status');
+        if (statusEl) {
+          statusEl.textContent = isMusicPlaying
+            ? `Sedang diputar: ${musicFileName}`
+            : `Musik dijeda (${musicFileName})`;
+        }
+      }
+    }
+
+    function playBgMusic() {
+      const audio = getAudioEl();
+      if (!audio) return;
+      audio.volume = musicVolume;
+      const playPromise = audio.play();
+      if (playPromise !== undefined) {
+        playPromise.then(() => {
+          isMusicPlaying = true;
+          updateMusicUI();
+          if (currentTab === 'akun') renderCurrentView();
+        }).catch(() => {
+          isMusicPlaying = false;
+          updateMusicUI();
+          showToast('File musik.mp3 belum ditemukan. Unggah musik.mp3 ke GitHub atau pilih MP3 dari HP di tombol musik.', 'error');
+        });
+      }
+    }
+
+    function pauseBgMusic() {
+      const audio = getAudioEl();
+      if (!audio) return;
+      audio.pause();
+      isMusicPlaying = false;
+      updateMusicUI();
+      if (currentTab === 'akun') renderCurrentView();
+    }
+
+    function toggleMusic() {
+      if (isMusicPlaying) {
+        pauseBgMusic();
+      } else {
+        playBgMusic();
+      }
+    }
+
+    function setMusicVolume(val) {
+      musicVolume = Number(val);
+      const audio = getAudioEl();
+      if (audio) audio.volume = musicVolume;
+      const label = document.getElementById('music-vol-label');
+      if (label) label.textContent = `${Math.round(musicVolume * 100)}%`;
+    }
+
+    function handleLocalAudioUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (localAudioUrl) URL.revokeObjectURL(localAudioUrl);
+      localAudioUrl = URL.createObjectURL(file);
+      musicFileName = file.name;
+      const audio = getAudioEl();
+      if (audio) {
+        audio.src = localAudioUrl;
+        audio.load();
+        playBgMusic();
+        showToast(`Memutar: ${file.name}`);
+      }
+    }
+
+    function enterApp(withMusic) {
+      const cover = document.getElementById('cover-screen');
+      if (cover) {
+        cover.classList.add('cover-fade-out');
+        setTimeout(() => cover.classList.add('hidden'), 700);
+      }
+      if (withMusic) {
+        playBgMusic();
+      }
+    }
+
+    // =========================================================================
+    // 12. INISIALISASI
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      const coverName = document.getElementById('cover-couple-name');
+      if (coverName) coverName.textContent = state.profile.coupleName;
+      renderNavs();
+      renderCurrentView();
+      updateMusicUI();
+    });
+  </script>
+</body>
+</html>
